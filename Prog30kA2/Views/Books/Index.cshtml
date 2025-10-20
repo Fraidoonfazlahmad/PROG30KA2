@@ -1,9 +1,87 @@
-﻿@{
-    Layout = "_Layout";
+﻿@model IEnumerable<Prog30kA2.Models.Book>
+
+@{
+    ViewData["Title"] = "Book List";
+    var currentSort = ViewBag.CurrentSort as string ?? "id";
 }
 
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1>Book Management</h1>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-circle"></i> Add New Book
+        </a>
+    </div>
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0">Sort By:</h5>
+            <div class="btn-group mt-2" role="group">
+                <a asp-action="Index" class="btn btn-sm @(currentSort == "id" ? "btn-primary" : "btn-outline-primary")">
+                    ID (Default)
+                </a>
+                <a asp-action="Index" asp-route-sortBy="title" class="btn btn-sm @(currentSort == "title" ? "btn-primary" : "btn-outline-primary")">
+                    Title
+                </a>
+                <a asp-action="Index" asp-route-sortBy="price" class="btn btn-sm @(currentSort == "price" ? "btn-primary" : "btn-outline-primary")">
+                    Price
+                </a>
+            </div>
+        </div>
+        <div class="card-body">
+            <table class="table table-hover">
+                <thead class="table-light">
+                    <tr>
+                        <th>ID</th>
+                        <th>Title</th>
+                        <th>Author</th>
+                        <th>Genre</th>
+                        <th>Price</th>
+                        <th>Premium</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var book in Model)
+                    {
+                        <tr>
+                            <td>@book.Id</td>
+                            <td>@book.Title</td>
+                            <td>@book.Author</td>
+                            <td><span class="badge bg-info">@book.Genre</span></td>
+                            <td>
+                                <strong>$@book.DisplayPrice.ToString("F2")</strong>
+                                @if (book.IsPremium)
+                                {
+                                    <span class="text-muted small">(Base: $@book.Price.ToString("F2"))</span>
+                                }
+                            </td>
+                            <td>
+                                @if (book.IsPremium)
+                                {
+                                    <span class="badge bg-warning text-dark">Premium</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Standard</span>
+                                }
+                            </td>
+                            <td>
+                                <div class="btn-group" role="group">
+                                    <a asp-action="Edit" asp-route-id="@book.Id" class="btn btn-sm btn-outline-primary">Edit</a>
+                                    <a asp-action="Delete" asp-route-id="@book.Id" class="btn btn-sm btn-outline-danger">Delete</a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (!Model.Any())
+            {
+                <div class="alert alert-info text-center">
+                    No books found. <a asp-action="Create">Add your first book!</a>
+                </div>
+            }
+        </div>
+    </div>
 </div>

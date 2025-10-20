@@ -1,31 +1,55 @@
-using Microsoft.EntityFrameworkCore;
-using Prog30kA2.Data;
+using BookManagementApp.Data;
 using Prog30kA2.Models;
 
-namespace Prog30kA2.Services;
-
-public class BookService
+namespace BookManagementApp.Services
 {
-    private readonly AppDbContext _db;
-    public BookService(AppDbContext db) => _db = db;
-
-    public async Task<List<Book>> GetAll(string sortBy)
+    public class BookService : IBookService
     {
-        var books = await _db.Books.ToListAsync(); // fetch first (SQLite-safe)
-        return sortBy switch
-        {
-            "Title" => books.OrderBy(b => b.Title).ToList(),
-            "Price" => books.OrderBy(b => b.Price).ToList(),
-            _ => books.OrderBy(b => b.Id).ToList()
-        };
-    }
+        private readonly IBookRepository _repository;
 
-    
-    public async Task<Book> Get(int id) => await _db.Books.FindAsync(id);
-    public async Task Add(Book b) { _db.Books.Add(b); await _db.SaveChangesAsync(); }
-    public async Task Update(Book b) { _db.Books.Update(b); await _db.SaveChangesAsync(); }
-    public async Task Delete(int id) {
-        var b = await _db.Books.FindAsync(id);
-        if (b != null) { _db.Books.Remove(b); await _db.SaveChangesAsync(); }
+        public BookService(IBookRepository repository)
+        {
+            _repository = repository;
+        }
+
+        public async Task<IEnumerable<Book>> GetAllBooksAsync(string? sortBy = null)
+        {
+            var books = await _repository.GetAllBooksAsync();
+
+            // Apply sorting logic
+            return sortBy?.ToLower() switch
+            {
+                "title" => books.OrderBy(b => b.Title),
+                "price" => books.OrderBy(b => b.DisplayPrice),
+                _ => books.OrderBy(b => b.Id) // Default sort by ID
+            };
+        }
+
+        public async Task<Book?> GetBookByIdAsync(int id)
+        {
+            return await _repository.GetBookByIdAsync(id);
+        }
+
+        public async Task AddBookAsync(Book book)
+        {
+            // Business logic: Apply any validation or rules here
+            await _repository.AddBookAsync(book);
+        }
+
+        public async Task UpdateBookAsync(Book book)
+        {
+            // Business logic: Apply premium price rule if needed
+            await _repository.UpdateBookAsync(book);
+        }
+
+        public async Task DeleteBookAsync(int id)
+        {
+            await _repository.DeleteBookAsync(id);
+        }
+
+        public async Task<bool> BookExistsAsync(int id)
+        {
+            return await _repository.BookExistsAsync(id);
+        }
     }
 }
