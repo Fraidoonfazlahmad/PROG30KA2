@@ -11,18 +11,21 @@ public class BookService
 
     public async Task<List<Book>> GetAll(string sortBy)
     {
-        var query = _db.Books.AsQueryable();
-        query = sortBy switch
+        var books = await _db.Books.ToListAsync(); // fetch first (SQLite-safe)
+        return sortBy switch
         {
-            "Title" => query.OrderBy(b => b.Title),
-            "Price" => query.OrderBy(b => b.Price),
-            _ => query.OrderBy(b => b.Price)
+            "Title" => books.OrderBy(b => b.Title).ToList(),
+            "Price" => books.OrderBy(b => b.Price).ToList(),
+            _ => books.OrderBy(b => b.Id).ToList()
         };
-        return await query.ToListAsync();
     }
+
     
     public async Task<Book> Get(int id) => await _db.Books.FindAsync(id);
     public async Task Add(Book b) { _db.Books.Add(b); await _db.SaveChangesAsync(); }
     public async Task Update(Book b) { _db.Books.Update(b); await _db.SaveChangesAsync(); }
-    public async Task Delete(int id) { var b = await _db.Books.FindAsync(id); if(b!=null){_db.Books.Remove(b); await _db.SaveChangesAsync();}}
+    public async Task Delete(int id) {
+        var b = await _db.Books.FindAsync(id);
+        if (b != null) { _db.Books.Remove(b); await _db.SaveChangesAsync(); }
+    }
 }

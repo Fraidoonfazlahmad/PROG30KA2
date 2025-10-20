@@ -1,0 +1,26 @@
+﻿@{
+    Layout = "_Layout";
+}
+<h1>Edit Book</h1>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+    <div class="mb-2">
+        <input asp-for="Title" placeholder="Title" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <input asp-for="Author" placeholder="Author" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <input asp-for="Genre" placeholder="Genre" class="form-control" />
+    </div>
+    <div class="mb-2">
+        <input asp-for="Price" placeholder="Price" class="form-control" />
+    </div>
+    <div class="form-check mb-2">
+        <input asp-for="IsPremium" class="form-check-input" />
+        <label asp-for="IsPremium" class="form-check-label">Is Premium?</label>
+    </div>
+    <button type="submit" class="btn btn-primary">Save</button>
+    <a href="/Books" class="btn btn-secondary">Cancel</a>
+</form>

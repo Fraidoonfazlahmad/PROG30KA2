@@ -1,8 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore.Metadata.Internal;
 using Prog30kA2.Models;
 using Prog30kA2.Services;
-using Microsoft.AspNetCore.Mvc;
 
 namespace BookApp.Controllers
 {
@@ -11,39 +9,31 @@ namespace BookApp.Controllers
         private readonly BookService _service;
         public BooksController(BookService service) => _service = service;
 
-        // List all books with optional sorting
-        public IActionResult Index(string sortBy) => View(_service.GetAll(sortBy).Result);
-
-        // Show create form
+        public async Task<IActionResult> Index(string sortBy) => View(await _service.GetAll(sortBy));
         public IActionResult Create() => View();
 
-        // Handle create post
         [HttpPost]
-        public IActionResult Create(Book b)
+        public async Task<IActionResult> Create(Book b)
         {
-            _service.Add(b).Wait();
+            await _service.Add(b);
             return RedirectToAction(nameof(Index));
         }
 
-        // Show edit form
-        public IActionResult Edit(int id) => View(_service.Get(id).Result);
+        public async Task<IActionResult> Edit(int id) => View(await _service.Get(id));
 
-        // Handle edit post
         [HttpPost]
-        public IActionResult Edit(Book b)
+        public async Task<IActionResult> Edit(Book b)
         {
-            _service.Update(b).Wait();
+            await _service.Update(b);
             return RedirectToAction(nameof(Index));
         }
 
-        // Show delete confirmation
-        public IActionResult Delete(int id) => View(_service.Get(id).Result);
+        public async Task<IActionResult> Delete(int id) => View(await _service.Get(id));
 
-        // Handle delete post
         [HttpPost, ActionName("Delete")]
-        public IActionResult DeleteConfirmed(int id)
+        public async Task<IActionResult> DeleteConfirmed(int id)
         {
-            _service.Delete(id).Wait();
+            await _service.Delete(id);
             return RedirectToAction(nameof(Index));
         }
     }
