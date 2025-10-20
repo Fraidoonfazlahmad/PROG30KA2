@@ -1,0 +1,11 @@
+﻿@model Prog30kA2.Models.Book
+
+<h1>Add Book</h1>
+<form asp-action="Create" method="post">
+    <input asp-for="Title" placeholder="Title" class="form-control mb-1" />
+    <input asp-for="Author" placeholder="Author" class="form-control mb-1" />
+    <input asp-for="Genre" placeholder="Genre" class="form-control mb-1" />
+    <input asp-for="Price" placeholder="Price" class="form-control mb-1" />
+    <label><input asp-for="IsPremium"/> Is Premium</label>
+    <button type="submit" class="btn btn-success mt-2">Add</button>
+</form>
