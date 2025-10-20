@@ -1,3 +1,5 @@
+// FRAIDOON FAZLAHMAD 991690488 PROG30000
+
 using Microsoft.EntityFrameworkCore;
 using Prog30kA2.Models;
 
@@ -16,12 +18,10 @@ namespace Prog30kA2.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // Configure decimal precision for Price
             modelBuilder.Entity<Book>()
                 .Property(b => b.Price)
                 .HasPrecision(18, 2);
 
-            // Seed initial data (optional)
             modelBuilder.Entity<Book>().HasData(
                 new Book
                 {

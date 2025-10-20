@@ -1,3 +1,5 @@
+// FRAIDOON FAZLAHMAD 991690488 PROG30000
+
 using System.ComponentModel.DataAnnotations;
 
 namespace Prog30kA2.Models;
@@ -24,6 +26,5 @@ public class Book
 
     public bool IsPremium { get; set; }
 
-    // Calculated property for display price
     public decimal DisplayPrice => IsPremium ? Price + 15 : Price;
 }

@@ -1,4 +1,6 @@
-using BookManagementApp.Data;
+
+// FRAIDOON FAZLAHMAD 991690488 PROG30000
+
 using Prog30kA2.Models;
 
 namespace BookManagementApp.Services
@@ -16,7 +18,6 @@ namespace BookManagementApp.Services
         {
             var books = await _repository.GetAllBooksAsync();
 
-            // Apply sorting logic
             return sortBy?.ToLower() switch
             {
                 "title" => books.OrderBy(b => b.Title),
@@ -32,13 +33,11 @@ namespace BookManagementApp.Services
 
         public async Task AddBookAsync(Book book)
         {
-            // Business logic: Apply any validation or rules here
             await _repository.AddBookAsync(book);
         }
 
         public async Task UpdateBookAsync(Book book)
         {
-            // Business logic: Apply premium price rule if needed
             await _repository.UpdateBookAsync(book);
         }
 

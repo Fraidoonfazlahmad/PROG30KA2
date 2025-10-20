@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿// FRAIDOON FAZLAHMAD 991690488 PROG30000
+
+using Microsoft.AspNetCore.Mvc;
 using Prog30kA2.Models;
 
 namespace BookManagementApp.Controllers
@@ -12,7 +14,6 @@ namespace BookManagementApp.Controllers
             _bookService = bookService;
         }
 
-        // GET: Books
         public async Task<IActionResult> Index(string? sortBy)
         {
             var books = await _bookService.GetAllBooksAsync(sortBy);
@@ -20,15 +21,12 @@ namespace BookManagementApp.Controllers
             return View(books);
         }
 
-        // GET: Books/Create
         public IActionResult Create()
         {
             return View();
         }
 
-        // POST: Books/Create
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Book book)
         {
             if (ModelState.IsValid)
@@ -39,7 +37,6 @@ namespace BookManagementApp.Controllers
             return View(book);
         }
 
-        // GET: Books/Edit/5
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -55,9 +52,7 @@ namespace BookManagementApp.Controllers
             return View(book);
         }
 
-        // POST: Books/Edit/5
         [HttpPost]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int id, Book book)
         {
             if (id != book.Id)
@@ -73,7 +68,6 @@ namespace BookManagementApp.Controllers
             return View(book);
         }
 
-        // GET: Books/Delete/5
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null)
@@ -90,9 +84,7 @@ namespace BookManagementApp.Controllers
             return View(book);
         }
 
-        // POST: Books/Delete/5
         [HttpPost, ActionName("Delete")]
-        [ValidateAntiForgeryToken]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             await _bookService.DeleteBookAsync(id);
